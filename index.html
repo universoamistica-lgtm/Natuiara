@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pack Andromeda — Natuiara</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest:    #1a3a1a;
+    --canopy:    #244c24;
+    --moss:      #3d6b3d;
+    --fern:      #5a8a5a;
+    --leaf:      #8ab88a;
+    --mist:      #c4d9c4;
+    --cream:     #f4f0e8;
+    --bark:      #7a5c3a;
+    --earth:     #5c3d1e;
+    --sand:      #c8a97a;
+    --gold:      #d4a843;
+    --ink:       #1c1c1a;
+    --mid:       #4a4a42;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--forest);
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 30%, rgba(90,138,90,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(212,168,67,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(196,217,196,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(196,217,196,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 48px 64px 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    font-family: 'Outfit', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    border: 1px solid rgba(138,184,138,0.3);
+    padding: 8px 16px;
+    border-radius: 2px;
+  }
+
+  .hero-meta {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: rgba(196,217,196,0.5);
+    text-transform: uppercase;
+    text-align: right;
+  }
+
+  .hero-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 64px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    color: var(--leaf);
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 300;
+    font-style: italic;
+    color: rgba(244,240,232,0.55);
+    margin-bottom: 48px;
+    max-width: 520px;
+  }
+
+  .hero-stamp-info {
+    display: flex;
+    gap: 48px;
+    border-top: 1px solid rgba(196,217,196,0.15);
+    padding-top: 36px;
+  }
+
+  .stamp-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stamp-label {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(196,217,196,0.45);
+  }
+
+  .stamp-value {
+    font-size: 14px;
+    color: var(--mist);
+    font-weight: 400;
+  }
+
+  .hero-bottom {
+    padding: 32px 64px 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(196,217,196,0.1);
+  }
+
+  .scroll-line {
+    width: 40px;
+    height: 1px;
+    background: rgba(196,217,196,0.3);
+  }
+
+  .scroll-hint {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(196,217,196,0.35);
+  }
+
+  /* ── WRAPPER ── */
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 48px;
+  }
+
+  /* ── SECTION HEADINGS ── */
+  .section {
+    padding: 96px 0;
+  }
+
+  .section + .section {
+    border-top: 1px solid rgba(90,138,90,0.15);
+  }
+
+  .section-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+
+  .eyebrow-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+  }
+
+  .eyebrow-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(90,138,90,0.4), transparent);
+  }
+
+  .eyebrow-tag {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--fern);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--forest);
+    margin-bottom: 16px;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--moss);
+  }
+
+  .section-desc {
+    font-size: 15px;
+    color: var(--mid);
+    max-width: 560px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  /* ── ANÁLISE ── */
+  .analysis-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 48px;
+  }
+
+  .analysis-card {
+    background: var(--forest);
+    border-radius: 4px;
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .analysis-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+  }
+
+  .analysis-card-label {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 20px;
+  }
+
+  .analysis-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: var(--cream);
+    font-weight: 400;
+    margin-bottom: 16px;
+  }
+
+  .analysis-card p {
+    font-size: 13.5px;
+    color: rgba(196,217,196,0.75);
+    line-height: 1.75;
+  }
+
+  .diag-row {
+    display: grid;
+    grid-template-columns: auto 1fr auto 1fr;
+    gap: 12px 20px;
+    align-items: start;
+    padding: 28px 0;
+    border-top: 1px solid rgba(90,138,90,0.2);
+  }
+
+  .diag-row:first-child { border-top: none; }
+
+  .diag-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fern);
+    font-weight: 500;
+    white-space: nowrap;
+    padding-top: 1px;
+  }
+
+  .diag-from {
+    font-size: 14px;
+    color: var(--mid);
+  }
+
+  .diag-arrow {
+    color: var(--gold);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .diag-to {
+    font-size: 14px;
+    color: var(--canopy);
+    font-weight: 500;
+  }
+
+  /* ── CONCEITOS ── */
+  .concept-header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: start;
+    margin-bottom: 64px;
+    padding-bottom: 64px;
+    border-bottom: 1px solid rgba(90,138,90,0.15);
+  }
+
+  .concept-header:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .concept-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    line-height: 1;
+    color: rgba(90,138,90,0.2);
+    letter-spacing: -0.03em;
+    min-width: 72px;
+    text-align: right;
+    padding-top: 4px;
+  }
+
+  .concept-body { flex: 1; }
+
+  .concept-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--forest);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .concept-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .tag {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+
+  .tag-narrativa { background: rgba(36,76,36,0.12); color: var(--canopy); border: 1px solid rgba(36,76,36,0.2); }
+  .tag-formato   { background: rgba(212,168,67,0.1); color: var(--earth); border: 1px solid rgba(212,168,67,0.25); }
+  .tag-tom       { background: rgba(90,138,90,0.12); color: var(--moss); border: 1px solid rgba(90,138,90,0.25); }
+  .tag-surface   { background: rgba(122,92,58,0.1); color: var(--bark); border: 1px solid rgba(122,92,58,0.2); }
+  .tag-organico  { background: rgba(90,180,90,0.12); color: #2d7a2d; border: 1px solid rgba(90,180,90,0.3); }
+  .tag-pago      { background: rgba(180,100,50,0.1); color: #8a4020; border: 1px solid rgba(180,100,50,0.25); }
+
+  .concept-idea {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-style: italic;
+    color: var(--mid);
+    border-left: 2px solid var(--gold);
+    padding-left: 20px;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .aida-block {
+    background: #f9f6ef;
+    border: 1px solid rgba(90,138,90,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .aida-header {
+    background: var(--canopy);
+    padding: 10px 20px;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--leaf);
+  }
+
+  .aida-row {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 16px;
+    padding: 16px 20px;
+    border-top: 1px solid rgba(90,138,90,0.1);
+    align-items: start;
+  }
+
+  .aida-row:first-child { border-top: none; }
+
+  .aida-letter {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1.4;
+  }
+
+  .aida-text {
+    font-size: 13.5px;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  .signal-block {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .signal-item {
+    background: rgba(26,58,26,0.06);
+    border: 1px solid rgba(90,138,90,0.15);
+    border-radius: 3px;
+    padding: 16px 18px;
+  }
+
+  .signal-item-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fern);
+    margin-bottom: 6px;
+  }
+
+  .signal-item-text {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  /* ── PROMPTS ── */
+  .prompt-block {
+    margin-bottom: 28px;
+  }
+
+  .prompt-label {
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .prompt-box {
+    background: var(--forest);
+    border-radius: 4px;
+    padding: 24px;
+    font-size: 12.5px;
+    color: rgba(196,217,196,0.8);
+    line-height: 1.75;
+    font-family: 'Outfit', monospace;
+    white-space: pre-wrap;
+    border-left: 2px solid var(--moss);
+  }
+
+  .narration-block {
+    background: #f0f4f0;
+    border: 1px solid rgba(90,138,90,0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 28px;
+  }
+
+  .narration-header {
+    background: rgba(90,138,90,0.15);
+    padding: 10px 20px;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--moss);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .narration-lines {
+    padding: 20px 24px;
+  }
+
+  .narration-line {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: var(--forest);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .narration-line.pause {
+    color: rgba(90,138,90,0.5);
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .narration-config {
+    display: flex;
+    gap: 32px;
+    padding: 14px 24px;
+    background: rgba(90,138,90,0.06);
+    border-top: 1px solid rgba(90,138,90,0.15);
+    flex-wrap: wrap;
+  }
+
+  .nc-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .nc-label {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fern);
+  }
+
+  .nc-value {
+    font-size: 12px;
+    color: var(--mid);
+    font-weight: 500;
+  }
+
+  /* ── COPY ── */
+  .copy-box {
+    background: #fff;
+    border: 1px solid rgba(90,138,90,0.2);
+    border-radius: 4px;
+    padding: 28px;
+    position: relative;
+    margin-bottom: 28px;
+  }
+
+  .copy-box::before {
+    content: '✦';
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    background: #fff;
+    padding: 0 6px;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  .copy-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink);
+    white-space: pre-line;
+  }
+
+  .copy-hashtags {
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: var(--fern);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── AVALIAÇÃO ── */
+  .eval-hero {
+    background: var(--forest);
+    border-radius: 6px;
+    padding: 56px 64px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+
+  .eval-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 60% at 90% 50%, rgba(212,168,67,0.08) 0%, transparent 60%);
+  }
+
+  .eval-hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .eval-hero-sub {
+    font-size: 13px;
+    color: rgba(196,217,196,0.5);
+    letter-spacing: 0.1em;
+    margin-bottom: 40px;
+  }
+
+  .eval-scores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eval-score-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .eval-score-label {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(196,217,196,0.5);
+  }
+
+  .eval-score-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .eval-score-desc {
+    font-size: 12px;
+    color: rgba(196,217,196,0.6);
+  }
+
+  .semaforo-row {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 32px;
+  }
+
+  .semaforo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(90,138,90,0.08);
+    border: 1px solid rgba(90,138,90,0.2);
+    padding: 12px 20px;
+    border-radius: 3px;
+    flex: 1;
+  }
+
+  .sem-emoji { font-size: 20px; }
+
+  .sem-body { display: flex; flex-direction: column; gap: 2px; }
+
+  .sem-label {
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--fern);
+  }
+
+  .sem-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--forest);
+  }
+
+  .launch-sequence {
+    background: #f9f6ef;
+    border: 1px solid rgba(90,138,90,0.2);
+    border-radius: 4px;
+    padding: 36px;
+    margin-bottom: 28px;
+  }
+
+  .launch-title {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .launch-phase {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .launch-phase:last-child { margin-bottom: 0; }
+
+  .launch-phase-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 7px;
+    flex-shrink: 0;
+  }
+
+  .dot-first { background: var(--fern); }
+  .dot-paid  { background: var(--gold); }
+
+  .launch-phase-label {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--fern);
+    font-weight: 500;
+    min-width: 110px;
+    padding-top: 2px;
+  }
+
+  .launch-phase-text {
+    font-size: 14px;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  .alerts-block { margin-bottom: 28px; }
+
+  .alert-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-top: 1px solid rgba(90,138,90,0.12);
+  }
+
+  .alert-item:first-child { border-top: none; }
+
+  .alert-icon {
+    font-size: 16px;
+    line-height: 1.5;
+    flex-shrink: 0;
+  }
+
+  .alert-text {
+    font-size: 13.5px;
+    color: var(--mid);
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: var(--forest);
+    padding: 56px 0;
+    margin-top: 96px;
+  }
+
+  .footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    color: var(--cream);
+    font-weight: 300;
+  }
+
+  .footer-brand span { color: var(--leaf); }
+
+  .footer-note {
+    font-size: 11px;
+    color: rgba(196,217,196,0.35);
+    letter-spacing: 0.12em;
+    text-align: right;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(90,138,90,0.3), transparent);
+    margin: 48px 0;
+  }
+
+  /* ── CONCEPT SECTION HEADER ── */
+  .concept-section-intro {
+    margin-bottom: 56px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero-top, .hero-body, .hero-bottom { padding-left: 28px; padding-right: 28px; }
+    .wrap { padding: 0 24px; }
+    .analysis-grid { grid-template-columns: 1fr; }
+    .eval-scores { grid-template-columns: 1fr 1fr; }
+    .signal-block { grid-template-columns: 1fr; }
+    .concept-header { grid-template-columns: auto 1fr; gap: 20px; }
+    .concept-num { font-size: 44px; min-width: 48px; }
+    .diag-row { grid-template-columns: auto 1fr; }
+    .diag-arrow, .diag-to { grid-column: 2; }
+    .eval-hero { padding: 40px 28px; }
+    .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+    .footer-note { text-align: center; }
+    .hero-stamp-info { flex-wrap: wrap; gap: 20px; }
+    .semaforo-row { flex-direction: column; }
+    .narration-config { gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-grid"></div>
+
+  <div class="hero-top">
+    <div class="hero-badge">Pack Andromeda — Estratégia Criativa</div>
+    <div class="hero-meta">
+      Natuiara<br>
+      Maio 2026
+    </div>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-label">Estampa — A Terra não me Pertence</div>
+    <h1 class="hero-title">
+      6 conceitos.<br>
+      <em>Um território.</em>
+    </h1>
+    <p class="hero-subtitle">
+      Como transformar uma estampa em seis sinais de targeting distintos
+      para o algoritmo do Meta.
+    </p>
+    <div class="hero-stamp-info">
+      <div class="stamp-item">
+        <div class="stamp-label">Nicho</div>
+        <div class="stamp-value">Natureza / Pertencimento Ambiental</div>
+      </div>
+      <div class="stamp-item">
+        <div class="stamp-label">Persona</div>
+        <div class="stamp-value">Amantes da fauna e flora brasileira</div>
+      </div>
+      <div class="stamp-item">
+        <div class="stamp-label">Metodologia</div>
+        <div class="stamp-value">Pack Andromeda + GEM (4 eixos)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="scroll-line"></div>
+    <div class="scroll-hint">Role para ver o pack completo</div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     ANÁLISE ANDROMEDA
+══════════════════════════════════════════ -->
+<div class="wrap">
+  <div class="section">
+    <div class="section-eyebrow">
+      <span class="eyebrow-num">01</span>
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-tag">Análise Andromeda</span>
+    </div>
+
+    <h2 class="section-title">O que o algoritmo <em>lê</em><br>no criativo atual</h2>
+    <p class="section-desc">
+      Antes de criar novos criativos, entendemos o sinal que a estampa
+      já emite — e onde ele é forte ou deixa público para trás.
+    </p>
+
+    <div class="analysis-grid">
+      <div class="analysis-card">
+        <div class="analysis-card-label">Quem para neste visual</div>
+        <div class="analysis-card-title">Perfil pré-convertido</div>
+        <p>
+          Pessoas com identidade ambiental já formada — ativistas, trilheiros,
+          profissionais da área — que reconhecem a frase como manifesto pessoal.
+          A emoção dominante é <strong style="color:var(--leaf)">declaração filosófica</strong>.
+        </p>
+      </div>
+      <div class="analysis-card">
+        <div class="analysis-card-label">Quem fica de fora</div>
+        <div class="analysis-card-title">Territórios não alcançados</div>
+        <p>
+          O amante casual da natureza (cachoeiras, viagens), o perfil família
+          com filhos, a profissional da área ambiental (bióloga, veterinária) e
+          o perfil que se relaciona com natureza de forma <strong style="color:var(--leaf)">leve e irônica</strong>.
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <div class="diag-row">
+        <div class="diag-label">Eixo 1 — Conceito</div>
+        <div class="diag-from">Declarativo / filosófico</div>
+        <div class="diag-arrow">→</div>
+        <div class="diag-to">Identificação cotidiana, pertencimento geracional, humor</div>
+      </div>
+      <div class="diag-row">
+        <div class="diag-label">Eixo 2 — Formato</div>
+        <div class="diag-from">Imagem estática</div>
+        <div class="diag-arrow">→</div>
+        <div class="diag-to">Vídeo UGC, Reels contemplativo, carrossel de identificação</div>
+      </div>
+      <div class="diag-row">
+        <div class="diag-label">Eixo 3 — Tom</div>
+        <div class="diag-from">Empoderador (único)</div>
+        <div class="diag-arrow">→</div>
+        <div class="diag-to">Íntimo, emotivo, bem-humorado, contemplativo</div>
+      </div>
+      <div class="diag-row">
+        <div class="diag-label">Eixo 4 — Superfície</div>
+        <div class="diag-from">Feed (único)</div>
+        <div class="diag-arrow">→</div>
+        <div class="diag-to">Reels, Stories, Facebook Feed</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     OS 6 CONCEITOS
+══════════════════════════════════════════ -->
+<div style="background: #f9f6ef; padding: 96px 0;">
+<div class="wrap">
+  <div class="section-eyebrow">
+    <span class="eyebrow-num">02</span>
+    <div class="eyebrow-line"></div>
+    <span class="eyebrow-tag">Os 6 Conceitos</span>
+  </div>
+  <h2 class="section-title">Pack completo — <em>6 sinais,<br>6 públicos distintos</em></h2>
+  <p class="section-desc" style="margin-bottom: 64px;">
+    Cada conceito atinge um perfil diferente dentro do universo Natuiara.
+    Todos partem da mesma estampa — nenhum compete com o outro pelo mesmo entregador.
+  </p>
+
+  <!-- C1 -->
+  <div class="concept-header">
+    <div class="concept-num">01</div>
+    <div class="concept-body">
+      <h3 class="concept-name">O Escudo Verde</h3>
+      <div class="concept-tags">
+        <span class="tag tag-narrativa">Identificação</span>
+        <span class="tag tag-formato">Vídeo UGC</span>
+        <span class="tag tag-tom">Tom Íntimo</span>
+        <span class="tag tag-surface">Reels</span>
+        <span class="tag tag-organico">✓ Orgânico primeiro</span>
+      </div>
+      <div class="concept-idea">
+        Tem gente que passa a semana inteira esperando o momento de sair para a natureza.
+        Não é hobby — é de onde ela veio.
+      </div>
+      <div class="aida-block">
+        <div class="aida-header">Estrutura AIDA</div>
+        <div class="aida-row">
+          <div class="aida-letter">A</div>
+          <div class="aida-text"><strong>0–3s:</strong> Close no rosto de uma mulher, 30 anos, olhos fechados, vento no cabelo. Abre os olhos devagar. Sem falar nada.</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">I</div>
+          <div class="aida-text"><strong>3–20s:</strong> Narração: "A reunião terminou às 18h. Às 18h05 eu já estava olhando para cima." Corte para pés no chão de terra batida de uma trilha.</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">D</div>
+          <div class="aida-text"><strong>20–45s:</strong> Câmera sobe pelo corpo — a camiseta aparece integrada, natural. Ela para na beira de um riacho, respira fundo. Estampa visível, não destacada.</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">A</div>
+          <div class="aida-text"><strong>45–55s:</strong> Ela olha para a câmera: "É de lá que eu sou." Texto na tela: natuiara.com.br</div>
+        </div>
+      </div>
+      <div class="signal-block">
+        <div class="signal-item">
+          <div class="signal-item-label">Quem para</div>
+          <div class="signal-item-text">Mulher urbana 25–38 com fuga periódica para a natureza</div>
+        </div>
+        <div class="signal-item">
+          <div class="signal-item-label">Sinal cross-surface</div>
+          <div class="signal-item-text">Reels treina GEM para Facebook Feed — perfil "escape urbano"</div>
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">🖼 Prompt Gemini Imagen — Frame D</div>
+        <div class="prompt-box">[Fase D — Desejo] Medium full shot, Brazilian woman, 30 years old, natural curly hair loose, standing at the edge of a small stream in Atlantic Forest. She stands still, eyes closed, chin slightly raised, chest open — body at ease, not posed. She wears a white t-shirt with a detailed illustrated nature print clearly visible. Dappled sunlight through dense canopy. Shallow depth of field, blurred green foliage background.
+
+Photorealistic, cinematic shot, vertical 9:16, natural light only, authentic Brazilian Atlantic Forest setting, warm genuine atmosphere, shot on iPhone, documentary style, emotionally resonant, soft color grading with muted warm tones. T-shirt clearly visible and readable.</div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">🎬 Prompt Veo3</div>
+        <div class="prompt-box">[Fase A → D] Static camera, no movement. Brazilian woman, 30 years old, natural curly hair, standing on a dirt forest trail. Eyes closed at start. Over 4 seconds, she slowly opens her eyes, looks directly at camera, chin lifts slightly, shoulders drop — the tension releases. Camera holds still for 3 more seconds. Then slow push in from waist up: white illustrated nature t-shirt becomes visible and legible. She does not acknowledge the camera. Expression: calm arrival, not performance. Duration: 12 seconds.
+
+Vertical 9:16. Photorealistic. Natural light only. No VFX, no transitions, no cuts. Cinematic handheld feel. Brazilian Atlantic Forest. Color grade: warm muted tones, slight desaturation. No music or voiceover in generation. T-shirt visible and legible.</div>
+      </div>
+      <div class="narration-block">
+        <div class="narration-header">🎙 Narração ElevenLabs v3</div>
+        <div class="narration-lines">
+          <div class="narration-line">[calm] A reunião terminou às 18h.</div>
+          <div class="narration-line">Às 18h05 eu já estava olhando para cima.</div>
+          <div class="narration-line pause">— pausa natural —</div>
+          <div class="narration-line">[reflective] Não é escapismo.</div>
+          <div class="narration-line">É de lá que eu sou.</div>
+        </div>
+        <div class="narration-config">
+          <div class="nc-item"><div class="nc-label">Modelo</div><div class="nc-value">Eleven v3</div></div>
+          <div class="nc-item"><div class="nc-label">Voz</div><div class="nc-value">Feminina brasileira, 28–32 anos</div></div>
+          <div class="nc-item"><div class="nc-label">Stability</div><div class="nc-value">Natural</div></div>
+          <div class="nc-item"><div class="nc-label">Speed</div><div class="nc-value">0.92</div></div>
+          <div class="nc-item"><div class="nc-label">Duração</div><div class="nc-value">~10 seg</div></div>
+        </div>
+      </div>
+      <div class="copy-box">
+        <div class="copy-text">A semana toda olhando para parede de concreto.
+
+Na sexta, ela troca de endereço. 🌿
+
+Conheça nossas camisetas → link na bio</div>
+        <div class="copy-hashtags">#natuiara #pertencimento #trilheira #naturezabrasileira #faunabrasileira</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C2 -->
+  <div class="concept-header">
+    <div class="concept-num">02</div>
+    <div class="concept-body">
+      <h3 class="concept-name">Manifesto Visual</h3>
+      <div class="concept-tags">
+        <span class="tag tag-narrativa">Declaração</span>
+        <span class="tag tag-formato">Imagem Editorial</span>
+        <span class="tag tag-tom">Tom Empoderador</span>
+        <span class="tag tag-surface">Feed</span>
+        <span class="tag tag-pago">Direto ao pago</span>
+      </div>
+      <div class="concept-idea">
+        A camiseta como posicionamento público. Não é o que você veste —
+        é o que você assina quando sai de casa.
+      </div>
+      <div class="aida-block">
+        <div class="aida-header">Estrutura AIDA</div>
+        <div class="aida-row">
+          <div class="aida-letter">A</div>
+          <div class="aida-text">Homem, 35 anos, de costas para a câmera, em frente a uma floresta fechada. A estampa legível. Silêncio visual.</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">I</div>
+          <div class="aida-text">A frase da estampa funciona como headline do post. A copy cria a tensão.</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">D</div>
+          <div class="aida-text">A camiseta integrada à cena é o desejo — a roupa não existe separada do ambiente.</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">A</div>
+          <div class="aida-text">CTA no post, direto, sem floreio.</div>
+        </div>
+      </div>
+      <div class="signal-block">
+        <div class="signal-item">
+          <div class="signal-item-label">Quem para</div>
+          <div class="signal-item-text">Homem 28–45, trilheiro ou ambientalista, busca representar identidade</div>
+        </div>
+        <div class="signal-item">
+          <div class="signal-item-label">Sinal cross-surface</div>
+          <div class="signal-item-text">Feed estático alimenta retargeting de quem salvou o Reel C1</div>
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">🖼 Prompt Gemini Imagen</div>
+        <div class="prompt-box">[Declaração — Frame único] Brazilian man, 35 years old, athletic build, standing with his back to camera, facing a dense tropical forest wall, tall trees disappearing into canopy. He stands still — shoulders squared, both hands loose at sides, weight centered. He wears a white t-shirt with detailed nature illustration print fully visible from behind. No filter, no flare. Overcast soft light, diffused green.
+
+Photorealistic, cinematic shot, vertical 9:16, natural light only, authentic Brazilian cerrado or Atlantic Forest setting, warm genuine atmosphere, shot on iPhone, documentary style, emotionally resonant, muted warm tones. T-shirt clearly visible and readable.</div>
+      </div>
+      <div class="copy-box">
+        <div class="copy-text">A terra não pediu para ser sua.
+
+Você é que é dela.
+
+Conheça nossas camisetas → link na bio</div>
+        <div class="copy-hashtags">#natuiara #preservação #consciênciaambiental #faunasilvestre #pertencimento</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C3 -->
+  <div class="concept-header">
+    <div class="concept-num">03</div>
+    <div class="concept-body">
+      <h3 class="concept-name">Raízes que Passam</h3>
+      <div class="concept-tags">
+        <span class="tag tag-narrativa">Pertencimento Geracional</span>
+        <span class="tag tag-formato">Vídeo AIDA</span>
+        <span class="tag tag-tom">Tom Emotivo</span>
+        <span class="tag tag-surface">Facebook Feed</span>
+        <span class="tag tag-pago">Direto ao pago</span>
+      </div>
+      <div class="concept-idea">
+        Você aprendeu a amar a natureza com alguém.
+        Ou vai ensinar isso para alguém. Isso não cabe em um argumento — cabe em um gesto.
+      </div>
+      <div class="aida-block">
+        <div class="aida-header">Estrutura AIDA</div>
+        <div class="aida-row">
+          <div class="aida-letter">A</div>
+          <div class="aida-text"><strong>0–3s:</strong> Mão de adulto e mão de criança, juntas, tocando a casca de uma árvore antiga. Sem texto. Sem narração.</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">I</div>
+          <div class="aida-text"><strong>3–20s:</strong> Câmera recua — trilha com pai e filho. Narração: "Meu pai me ensinou que a floresta não é um lugar. É um endereço."</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">D</div>
+          <div class="aida-text"><strong>20–45s:</strong> A criança aponta para a estampa do tucano na camiseta do pai. Câmera fecha no detalhe.</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">A</div>
+          <div class="aida-text"><strong>45–55s:</strong> Texto: "Vista a natureza. Para você. Para quem vem depois." URL: natuiara.com.br</div>
+        </div>
+      </div>
+      <div class="signal-block">
+        <div class="signal-item">
+          <div class="signal-item-label">Quem para</div>
+          <div class="signal-item-text">Pai/mãe 30–50 com identidade ambiental + vínculo geracional</div>
+        </div>
+        <div class="signal-item">
+          <div class="signal-item-label">Sinal cross-surface</div>
+          <div class="signal-item-text">Facebook Feed acessa perfil parental que não usa Reels</div>
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">🖼 Prompt Gemini Imagen — Frame D</div>
+        <div class="prompt-box">[Fase D — Desejo] Brazilian man, 42 years old, crouching beside a 7-year-old child — both looking at the child's hand pointing at a toucan illustration on a white t-shirt worn by the man. Child's expression: wide-eyed curiosity, mouth slightly open. Man's expression: half-smile, unhurried. Forest trail surroundings, soft filtered light. Ground level camera angle, slightly upward.
+
+Photorealistic, cinematic shot, vertical 9:16, natural light only, authentic Brazilian forest trail, warm genuine atmosphere, shot on iPhone, documentary style, emotionally resonant, muted warm tones. T-shirt clearly visible and readable.</div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">🎬 Prompt Veo3</div>
+        <div class="prompt-box">[Fase A → D] Absolute static camera. Close on two hands touching tree bark — adult and child side by side. Hands stay still for 4 seconds. Slow pull back reveals forest trail: adult man (42) and child (7) standing together, both looking up at the tree. The man wears a white illustrated nature t-shirt. Over 6 seconds, the child turns and points at the toucan illustration on the shirt. The man looks down at the child — unhurried, half-smile. Camera holds for 3 seconds. Duration: 14 seconds.
+
+Vertical 9:16. Photorealistic. Natural light only. No VFX, no cuts. Cinematic handheld feel. Brazilian forest trail. Warm muted tones, slight desaturation. No music or voiceover in generation. T-shirt visible and legible.</div>
+      </div>
+      <div class="narration-block">
+        <div class="narration-header">🎙 Narração ElevenLabs v3</div>
+        <div class="narration-lines">
+          <div class="narration-line">[warm] Meu pai me ensinou que a floresta não é um lugar.</div>
+          <div class="narration-line">É um endereço.</div>
+          <div class="narration-line pause">— pausa —</div>
+          <div class="narration-line">[reflective] Agora eu ensino o mesmo.</div>
+        </div>
+        <div class="narration-config">
+          <div class="nc-item"><div class="nc-label">Modelo</div><div class="nc-value">Eleven v3</div></div>
+          <div class="nc-item"><div class="nc-label">Voz</div><div class="nc-value">Masculina brasileira, 38–44 anos</div></div>
+          <div class="nc-item"><div class="nc-label">Stability</div><div class="nc-value">Natural</div></div>
+          <div class="nc-item"><div class="nc-label">Speed</div><div class="nc-value">0.89</div></div>
+          <div class="nc-item"><div class="nc-label">Duração</div><div class="nc-value">~11 seg</div></div>
+        </div>
+      </div>
+      <div class="copy-box">
+        <div class="copy-text">Ele não aprendeu em sala de aula.
+
+Aprendeu tocando casca de árvore com o pai. 🌱
+
+Algumas coisas a gente passa adiante sem precisar falar.
+
+Conheça nossas camisetas → link na bio</div>
+        <div class="copy-hashtags">#natuiara #famílianatureza #pertencimento #educaçãoambiental</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C4 -->
+  <div class="concept-header">
+    <div class="concept-num">04</div>
+    <div class="concept-body">
+      <h3 class="concept-name">Síndrome da Segunda-Feira Verde</h3>
+      <div class="concept-tags">
+        <span class="tag tag-narrativa">Humor / Identificação leve</span>
+        <span class="tag tag-formato">Copy-first / Texto animado</span>
+        <span class="tag tag-tom">Tom Bem-humorado</span>
+        <span class="tag tag-surface">Stories</span>
+        <span class="tag tag-organico">✓ Orgânico primeiro</span>
+      </div>
+      <div class="concept-idea">
+        Tem gente que passa a semana inteira no modo "espera aí que sexta tem trilha".
+        Isso não é desequilíbrio. É prioridade.
+      </div>
+      <div class="aida-block">
+        <div class="aida-header">Estrutura AIDA</div>
+        <div class="aida-row">
+          <div class="aida-letter">A</div>
+          <div class="aida-text"><strong>0–2s:</strong> Texto: "Eu não tenho ansiedade." Pausa de 1 segundo. "Eu tenho saudade de mato."</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">I</div>
+          <div class="aida-text"><strong>2–10s:</strong> Lista animada: ✓ Reunião às 9h &nbsp; ✓ Almoço na mesa &nbsp; ✓ 347 e-mails &nbsp; ✓ Nenhuma trilha no radar → "Esse é o meu problema."</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">D</div>
+          <div class="aida-text"><strong>10–20s:</strong> Corte para a camiseta em contexto de natureza. Sem copy — só a imagem.</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">A</div>
+          <div class="aida-text"><strong>20–25s:</strong> Texto: "Para os que já sabem de onde são." Link na bio.</div>
+        </div>
+      </div>
+      <div class="signal-block">
+        <div class="signal-item">
+          <div class="signal-item-label">Quem para</div>
+          <div class="signal-item-text">Urbano 25–40 que tem natureza como válvula, não como filosofia</div>
+        </div>
+        <div class="signal-item">
+          <div class="signal-item-label">Sinal cross-surface</div>
+          <div class="signal-item-text">Stories humor treina GEM para alcançar perfil que não engaja editorial</div>
+        </div>
+      </div>
+      <div class="copy-box">
+        <div class="copy-text">Eu não tenho ansiedade.
+
+Eu tenho saudade de mato. 🌿
+
+— diferença importante</div>
+        <div class="copy-hashtags">#natuiara #trilheiras #natureza #amantesdanatureza</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C5 -->
+  <div class="concept-header">
+    <div class="concept-num">05</div>
+    <div class="concept-body">
+      <h3 class="concept-name">Profissão: Terra</h3>
+      <div class="concept-tags">
+        <span class="tag tag-narrativa">Aspiração / Identidade profissional</span>
+        <span class="tag tag-formato">Imagem Editorial</span>
+        <span class="tag tag-tom">Tom Empoderador</span>
+        <span class="tag tag-surface">Feed</span>
+        <span class="tag tag-pago">Direto ao pago</span>
+      </div>
+      <div class="concept-idea">
+        Para quem escolheu a natureza como profissão, a camiseta não é declaração —
+        é uniforme de alma.
+      </div>
+      <div class="aida-block">
+        <div class="aida-header">Estrutura AIDA</div>
+        <div class="aida-row">
+          <div class="aida-letter">A</div>
+          <div class="aida-text">Mulher, 30 anos, equipamentos de campo (binóculo ou caderno), olhando para copa de árvore. Expressão concentrada. Ela não está posando.</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">I</div>
+          <div class="aida-text">Copy do post: "Ela passou 8 anos estudando para defender o que sempre soube."</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">D</div>
+          <div class="aida-text">Close na estampa integrada ao contexto de trabalho de campo.</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">A</div>
+          <div class="aida-text">CTA direto no post.</div>
+        </div>
+      </div>
+      <div class="signal-block">
+        <div class="signal-item">
+          <div class="signal-item-label">Quem para</div>
+          <div class="signal-item-text">Bióloga, veterinária, educadora ambiental — 24–40 anos</div>
+        </div>
+        <div class="signal-item">
+          <div class="signal-item-label">Sinal cross-surface</div>
+          <div class="signal-item-text">Feed profissional acessa segmento que não se identifica com C1 ou C4</div>
+        </div>
+      </div>
+      <div class="prompt-block">
+        <div class="prompt-label">🖼 Prompt Gemini Imagen</div>
+        <div class="prompt-box">[Aspiração — Frame único] Brazilian woman, 30 years old, dark hair in loose braid, standing in a clearing looking up at the tree canopy, binoculars in one hand, small field notebook in the other. She is not posing — she is working, absorbed. She wears a white t-shirt with nature illustration print visible from the front. Dappled green light, cerrado or Atlantic Forest Brazil, mid-morning.
+
+Photorealistic, cinematic shot, vertical 9:16, natural light only, authentic Brazilian forest setting, warm genuine atmosphere, shot on iPhone, documentary style, emotionally resonant, muted warm tones. T-shirt clearly visible and readable.</div>
+      </div>
+      <div class="copy-box">
+        <div class="copy-text">8 anos de faculdade para defender o que ela sempre soube.
+
+Que a floresta não precisa de argumento — ela precisa de gente que pertence a ela.
+
+Conheça nossas camisetas → link na bio</div>
+        <div class="copy-hashtags">#natuiara #biologa #profissoesnatureza #ciêncianamata #fauna</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- C6 -->
+  <div class="concept-header">
+    <div class="concept-num">06</div>
+    <div class="concept-body">
+      <h3 class="concept-name">5 Sinais Que Você Pertence</h3>
+      <div class="concept-tags">
+        <span class="tag tag-narrativa">Identificação — Lista</span>
+        <span class="tag tag-formato">Carrossel</span>
+        <span class="tag tag-tom">Tom Íntimo / Cumplicidade</span>
+        <span class="tag tag-surface">Reels + Feed</span>
+        <span class="tag tag-organico">✓ Orgânico primeiro</span>
+      </div>
+      <div class="concept-idea">
+        A persona se reconhece no comportamento antes de ver o produto.
+        O produto aparece no último card como consequência inevitável.
+      </div>
+      <div class="aida-block">
+        <div class="aida-header">Estrutura dos Cards</div>
+        <div class="aida-row">
+          <div class="aida-letter">A</div>
+          <div class="aida-text"><strong>Capa (gancho):</strong> "5 sinais que você não pertence ao concreto (e já sabe disso)." — Fundo verde escuro, tipografia limpa.</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">I</div>
+          <div class="aida-text"><strong>Cards 2–5 (identificação):</strong> "Você sabe o nome de pelo menos 3 aves brasileiras." · "Você planeja férias em função dos rios, não dos hotéis." · "Você já ficou mais calmo dentro de uma mata do que em qualquer sala de espera." · "Você sente que a cidade te visita — não o contrário."</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">D</div>
+          <div class="aida-text"><strong>Card 6:</strong> Camiseta em contexto de natureza. Sem texto — só a imagem.</div>
+        </div>
+        <div class="aida-row">
+          <div class="aida-letter">A</div>
+          <div class="aida-text"><strong>Card 7:</strong> "Para quem já sabe de onde é." · natuiara.com.br · link na bio</div>
+        </div>
+      </div>
+      <div class="signal-block">
+        <div class="signal-item">
+          <div class="signal-item-label">Quem para</div>
+          <div class="signal-item-text">Persona que salva conteúdo de identificação — alta taxa de save orgânico</div>
+        </div>
+        <div class="signal-item">
+          <div class="signal-item-label">Sinal cross-surface</div>
+          <div class="signal-item-text">Saves no Reels alimentam ranking GEM para Facebook Feed e Stories</div>
+        </div>
+      </div>
+      <div class="copy-box">
+        <div class="copy-text">Tem gente que nasceu no lugar errado.
+
+Passou anos fingindo que o concreto era suficiente. 🌿
+
+(os 5 sinais estão nos cards — vai valendo)
+
+Conheça nossas camisetas → link na bio</div>
+        <div class="copy-hashtags">#natuiara #pertencimento #amantesdanatureza #naturezabrasileira #trilhas</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     AVALIAÇÃO
+══════════════════════════════════════════ -->
+<div class="wrap">
+  <div class="section">
+    <div class="section-eyebrow">
+      <span class="eyebrow-num">03</span>
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-tag">Avaliação do Pack</span>
+    </div>
+
+    <h2 class="section-title">Resultado Andromeda + <em>GEM</em></h2>
+    <p class="section-desc">Pontuação baseada nos 4 eixos de diversificação — a base do algoritmo de distribuição do Meta.</p>
+
+    <div class="eval-hero">
+      <div class="eval-hero-title">Pack GEM-ready</div>
+      <div class="eval-hero-sub">4 eixos com variação genuína · Pontuação máxima</div>
+      <div class="eval-scores">
+        <div class="eval-score-item">
+          <div class="eval-score-label">Conceitos distintos</div>
+          <div class="eval-score-num">5</div>
+          <div class="eval-score-desc">Identificação, Declaração, Pertencimento, Humor, Aspiração</div>
+        </div>
+        <div class="eval-score-item">
+          <div class="eval-score-label">Formatos distintos</div>
+          <div class="eval-score-num">5</div>
+          <div class="eval-score-desc">UGC, Editorial, AIDA, Copy-first, Carrossel</div>
+        </div>
+        <div class="eval-score-item">
+          <div class="eval-score-label">Tons distintos</div>
+          <div class="eval-score-num">5</div>
+          <div class="eval-score-desc">Íntimo, Empoderador, Emotivo, Humor, Contemplativo</div>
+        </div>
+        <div class="eval-score-item">
+          <div class="eval-score-label">Superfícies</div>
+          <div class="eval-score-num">4</div>
+          <div class="eval-score-desc">Reels, Feed, Facebook Feed, Stories</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="semaforo-row">
+      <div class="semaforo-item">
+        <div class="sem-emoji">🟢</div>
+        <div class="sem-body">
+          <div class="sem-label">Semáforo Andromeda</div>
+          <div class="sem-value">Pack Andromeda-ready</div>
+        </div>
+      </div>
+      <div class="semaforo-item">
+        <div class="sem-emoji">🟢🟢</div>
+        <div class="sem-body">
+          <div class="sem-label">Semáforo GEM</div>
+          <div class="sem-value">4 eixos — máximo</div>
+        </div>
+      </div>
+      <div class="semaforo-item">
+        <div class="sem-emoji">6</div>
+        <div class="sem-body">
+          <div class="sem-label">Entity IDs distintos</div>
+          <div class="sem-value">Alcance incremental: Alto</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="launch-sequence">
+      <div class="launch-title">Sequência de Lançamento Recomendada</div>
+      <div class="launch-phase">
+        <div class="launch-phase-dot dot-first"></div>
+        <div class="launch-phase-label">1º — Orgânico</div>
+        <div class="launch-phase-text">
+          <strong>C4, C6, C1</strong> — Humor, carrossel de identificação e UGC primeiro.<br>
+          C4 tem o maior potencial de viralização orgânica — postar antes dos demais.<br>
+          Deixar 5–7 dias de dados orgânicos treinando o GEM.
+        </div>
+      </div>
+      <div class="launch-phase">
+        <div class="launch-phase-dot dot-paid"></div>
+        <div class="launch-phase-label">2º — Pago</div>
+        <div class="launch-phase-text">
+          <strong>C2, C3, C5</strong> — Declarativo, emotivo geracional e profissional.<br>
+          C3 exclusivamente para Facebook Feed — perfil parental não aparece no Reels.<br>
+          C2 e C5 no Feed com verba separada — Entity IDs distintos.
+        </div>
+      </div>
+    </div>
+
+    <div class="alerts-block">
+      <div class="alert-item">
+        <div class="alert-icon">⚠️</div>
+        <div class="alert-text">
+          <strong>C1 e C6</strong> têm narrativa de identificação próxima. Garantir formatos
+          radicalmente distintos na produção (UGC vs carrossel). Se forem vicular pagos
+          simultaneamente: <strong>ad sets separados obrigatoriamente</strong>.
+        </div>
+      </div>
+      <div class="alert-item">
+        <div class="alert-icon">📌</div>
+        <div class="alert-text">
+          Facebook Feed está com apenas 1 conceito (C3). Considerar versão adaptada de C5
+          para Facebook se o orçamento permitir.
+        </div>
+      </div>
+      <div class="alert-item">
+        <div class="alert-icon">💡</div>
+        <div class="alert-text">
+          Nenhum conceito ativa o segmento <strong>Minimalista</strong> da Natuiara.
+          Um C7 futuro com estampa minimalista + copy direta abriria novo pool de entrega
+          sem canibalizar estes 6.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<div class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">Pack <span>Andromeda</span> — Natuiara</div>
+    <div class="footer-note">
+      Produzido por Reserva INK · Maio 2026<br>
+      Metodologia Pack Andromeda + GEM
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
